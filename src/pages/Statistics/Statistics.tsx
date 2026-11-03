@@ -1,29 +1,16 @@
-import { useEffect, useState } from "react";
-import { BranchTable } from "../../components/BranchTable/BranchTable";
-import { CashierTable } from "../../components/CashierTable/CashierTable";
-import { ProductTable } from "../../components/ProductTable/ProductTable";
-import { useSearchParams } from "react-router-dom";
-import { FilterDate } from "../../components/FilterDate/FilterDate";
+import { useState } from "react";
 
-type Entity = "product" | "cashier" | "branch" | "";
+import { FilterDate } from "../../components/FilterDate/FilterDate";
+import { StatisticsEmployeeArea } from "./lineas";
+import { AreaComponente } from "./area";
+import { Pastel } from "./pastel";
+import { StatisticsEmployeeDonut } from "./dona";
+import { DosBarras } from "./dosbarras";
+import { DosLineas } from "./doslineas";
+import { StatisticsEmployeeBar } from "../../components/statisticsEmployee/statisticsEmployee";
 
 export const Statistics = () => {
-  const [entity, setEntity] = useState<Entity>("");
-  const [name, setName] = useState("")
-  const [_searchParams,setSearchParams] = useSearchParams()
-
-  const handleEntidad = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setEntity(e.target.value as Entity);
-  };
-
-  const handleInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value
-    setName(value)
-  }
-
-  useEffect(() => {
-    setSearchParams({entity, name})
-  }, [entity, name])
+  const [time, setTime] = useState("year")
 
   return (
     <main className="max-w-7xl mx-auto p-6">
@@ -42,16 +29,12 @@ export const Statistics = () => {
         <form className="grid grid-cols-1 md:grid-cols-3 gap-4">
 
           <input
-          onChange={handleInput}
-          value={name}
             type="text"
             placeholder="Buscar..."
             className="border border-gray-300 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-200 focus:border-blue-500"
           />
 
           <select
-            value={entity}
-            onChange={handleEntidad}
             className="border border-gray-300 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-200"
           >
             <option value="">Seleccionar entidad</option>
@@ -62,16 +45,14 @@ export const Statistics = () => {
           <FilterDate />
         </form>
       </section>
-      <section className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
-        {entity === "" && (
-          <div className="text-center py-20 text-gray-400">
-            Selecciona una entidad para visualizar las estadísticas.
-          </div>
-        )}
-        {entity === "branch" && <BranchTable />}
-        {entity === "cashier" && <CashierTable />}
-        {entity === "product" && <ProductTable />}
-      </section>
+      
+      <StatisticsEmployeeBar time={time} />
+      <StatisticsEmployeeDonut time={time} />
+      <StatisticsEmployeeArea time={time} />
+      <AreaComponente />
+      <Pastel />
+      <DosBarras />
+      <DosLineas />
     </main>
   );
 };

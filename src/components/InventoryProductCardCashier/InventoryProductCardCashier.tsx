@@ -41,11 +41,7 @@ export const InventoryProductCardCashier = ({img, id, name, price, stock }: Prop
                 </h3>
 
                 <p className="mt-2 text-xl font-bold tracking-tight text-gray-900">
-                    {price.toLocaleString("es-CO", {
-                        style: "currency",
-                        currency: "COP",
-                        maximumFractionDigits: 0,
-                    })}
+                    {price}
                 </p>
 
                 <button
