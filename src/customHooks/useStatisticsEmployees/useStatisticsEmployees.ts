@@ -1,11 +1,5 @@
 import { useGet } from "../useGet"
 
-interface Employee {
-    id:number;
-    name:string;
-    dataKey:string
-}
-
 interface ChartData {
     date: string;
     [key: string]: string | number;
@@ -15,12 +9,12 @@ interface Response {
     message:string
     success:boolean
     result: {
-        keys: Employee[];
+        keys: string[];
         chartData: ChartData[];
     };
 }
 
-export const useStatisticsEmployees = (time:string) => {
-    const { data, error, loading } = useGet<Response>("statistics/employee", {time})
+export const useStatisticsEmployees = (time:string, name?:string) => {
+    const { data, error, loading } = useGet<Response>("statistics/employee", {time, name})
     return { data, error, loading }
 }

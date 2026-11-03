@@ -1,6 +1,20 @@
 import { useGet } from "../useGet"
 
-export const useGetBranches = () => {
-    const { data, error, loading } = useGet<Response>("statistics/branch")
+interface ChartData {
+    date: string;
+    [key: string]: string | number;
+}
+
+interface Response {
+    message:string
+    success:boolean
+    result: {
+        keys: string[];
+        chartData: ChartData[];
+    };
+}
+
+export const useStatisticsBranches = (time:string, name?:string) => {
+    const { data, error, loading } = useGet<Response>("statistics/branch", {time, name})
     return { data, error, loading }
 }
