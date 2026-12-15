@@ -1,17 +1,10 @@
-// hacer que el "olvide contraseña" funcione
-// agregar un scaner de barras
 // si ocurre un error al intentar obtener los productos o employees mostrar un mensaje descriptivo
 // agregar un status a los employees
 // paginacion para history
-
-// root -> andres
-// cambiar el dashboard del root
+// si al intentar comprar el stock es 0 no puede comprar
 
 // owner
 // estadisticas
-// podra ver todas las ventas hechas en su empresa (si filtra por tiempo tendra, filtrar por todos los años, este año o sea meses, este mes y esta semana)
-
-// para el admin
 
 // Para cashier
 // poder imprimir y enviar gmail

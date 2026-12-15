@@ -1,43 +1,20 @@
-import { useState } from "react";
-import { useNavContext } from "../../context/nav-context/nav-context";
-import { styles } from "../../helper/style";
+interface Props {
+    name: string
+    role: string | null
+}
 
-export const Header = () => {
-  const { setNavContext} = useNavContext()
-  const [darkMode, setDarkMode] = useState<boolean>(false);
+export const Header = ({ name, role }: Props) => {
 
-  function handleNav() {
-    setNavContext(true);
-  }
-
-  function handleDarkMode() {
-    const newDarkMode = !darkMode;
-
-    document.documentElement.classList.toggle("dark", newDarkMode);
-
-    setDarkMode(newDarkMode);
-  }
-
-  return (
-    <header className="w-full">
-      <ul className="flex p-4 gap-5 content-center">
-        <li>
-          <button 
-          className={styles.button}
-          onClick={handleNav}>mostrar</button>
-        </li>
-        <li>
-          <div
-            onClick={handleDarkMode}
-            className="w-20 h-10 border rounded-2xl p-2 absolute"
-          >
-            <div
-              className={`h-full w-[50%] rounded-full border relative ${darkMode ? "translate-x-full moon" : "sun"} transition duration-200`}
-            >
+    return (
+        <header className="col-span-17 row-span-2 flex items-center justify-end gap-4 px-6">
+            <div className="text-right">
+                <p className="font-semibold">{name}</p>
+                <p className="text-sm">{role}</p>
             </div>
-          </div>
-        </li>
-      </ul>
-    </header>
-  );
+
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-indigo-600 text-lg font-bold text-white">
+                {name[0].toUpperCase()}
+            </div>
+        </header>
+    );
 };

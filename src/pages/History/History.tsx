@@ -21,7 +21,6 @@ export const History = () => {
 
   return (
     <>
-    <h1>{day}</h1>
       <h2 className={styles.titulos}>Historial</h2>
       <section className="mb-10 w-full max-w-4xl mx-auto">
         <form className="flex flex-col md:flex-row gap-3 items-center bg-white p-4 rounded-2xl border border-gray-100 shadow-sm">

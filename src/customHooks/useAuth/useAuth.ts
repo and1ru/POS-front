@@ -3,7 +3,7 @@ import { useGet } from "../useGet"
 type role = "root" | "admin" | "owner"
 
 interface Result {
-    name:string;
+    user_name:string;
     role:role
 }
 

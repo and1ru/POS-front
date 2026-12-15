@@ -1,5 +1,4 @@
 import { Cart } from "../../components/Cart/Cart";
-import { InventoryCashier } from "../../components/InventoryCashier/InventoryCashier";
 
 export const Sell = () => {
   
@@ -9,7 +8,6 @@ export const Sell = () => {
         <Cart />
       </div>
       <main className="flex-1 p-6 overflow-y-auto">
-        <InventoryCashier />
       </main>
     </div>
   );

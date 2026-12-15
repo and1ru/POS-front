@@ -1,15 +1,15 @@
 import { useState } from "react";
 import { FilterDate } from "../../components/FilterDate/FilterDate";
 import { FilterEntity } from "../../components/FilterEntity/FilterEntity";
-import { StatisticsEmployeeBar } from "../../components/statisticsEmployee/statisticsEmployee";
-import { StatisticsBranches } from "../../components/StatisticsBranches/StatisticsBranches";
-import { StatisticsProducts } from "../../components/StatisticsProducts/StatisticsProducts";
-import { StatisticsCompany } from "../../components/StatisticsCompany/StatisticsCompany";
+// import { StatisticsEmployeeBar } from "../../components/statisticsEmployee/statisticsEmployee";
+// import { StatisticsBranches } from "../../components/StatisticsBranches/StatisticsBranches";
+// import { StatisticsProducts } from "../../components/StatisticsProducts/StatisticsProducts";
+// import { StatisticsCompany } from "../../components/StatisticsCompany/StatisticsCompany";
 
 export const Statistics = () => {
   const [time, setTime] = useState("all")
   const [entity, setEntity] = useState("all")
-  const [name, setName] = useState("")
+  const [_name, setName] = useState("")
 
   const handleName = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value
@@ -45,36 +45,12 @@ export const Statistics = () => {
           />
         </form>
       </section>
-      <section>
-        {
-          entity === "products" ?
-            <StatisticsProducts
-              name={name}
-              time={time}
-            /> : null
-        }
-
-        {
-          entity === "employees" ?
-            <StatisticsEmployeeBar
-              time={time}
-              name={name}
-            /> : null
-        }
-        {
-          entity === "branches" ?
-            <StatisticsBranches
-              name={name}
-              time={time}
-            /> : null
-        }
-        {
-          entity === "company" ?
-            <StatisticsCompany
-              time={time}
-            /> : null
-        }
-      </section>
+        <section>
+          {/* <BranchDashboard /> */}
+          {/* <CompanyDashboard /> */}
+          {/* <EmployeesDashboard /> */}
+          {/* <ProductDashboard /> */}
+        </section>
     </main>
   );
 };

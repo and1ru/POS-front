@@ -3,7 +3,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { loginSchema, type loginType } from "../../schemas/login-shema";
 import { styles } from "../../helper/style";
 import { Input } from "../../components/Input/Input";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useLogin } from "../../customHooks/useLogin/useLogin";
 import { useEffect } from "react";
 import { ErrorMessage } from "../../components/ErrorMessage/ErrorMessage";
@@ -43,11 +43,6 @@ export const Login = () => {
         <form onSubmit={handleSubmit(handleForm)} className="flex flex-col gap-5">
           <Input control={control} error={errors.email} label="Correo Electrónico" name="email" type="email"/>
           <Input control={control} error={errors.password} label="Contraseña" name="password" type="password"/>
-          <div className="text-right -mt-2">
-            <Link to="/forgotPassword" replace className="text-xs font-semibold text-indigo-600 hover:text-indigo-500 transition-colors">
-              did you forget your password?
-            </Link>
-          </div>
           <button 
               type="submit" 
               disabled={loading}
