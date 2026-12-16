@@ -7,8 +7,10 @@ import { useCreateProduct } from "../../customHooks/useCreateProduct/useCreatePr
 import { SuccessMessage } from "../../components/SuccessMessage/SuccessMessage";
 import { ErrorMessage } from "../../components/ErrorMessage/ErrorMessage";
 import { useEffect } from "react";
+import { useAuthContext } from "../../context/authContext/authContext";
 
 export const CreateProduct = () => {
+  const { authContext: { role } } = useAuthContext()
   const { create, success, error, loading } = useCreateProduct()
   const { handleSubmit, control, formState: { errors }, reset } = useForm<createProductType>({
     defaultValues: {
@@ -32,6 +34,10 @@ export const CreateProduct = () => {
       reset()
     }
   }, [success])
+
+  if (role !== "owner") {
+    return <p>you cannot see this page</p>
+  }
 
   return (
     <>

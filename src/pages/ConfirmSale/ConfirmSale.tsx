@@ -2,10 +2,18 @@ import { Link } from "react-router-dom"
 import { ConfirmSaleProduct } from "../../components/ConfirmSaleProduct/ConfirmSaleProduct"
 import { SummarySale } from "../../components/SummarySale/SummarySale"
 import { useCartStore } from "../../context/cartContext/cartStore"
+import { useAuthContext } from "../../context/authContext/authContext"
 
 export const ConfirmSale = () => {
     const products = useCartStore((state) => state.cart)
     const clear = useCartStore((state) => state.clear)
+
+    const { authContext: { role } } = useAuthContext()
+      
+      if(role !== "cashier"){
+    return <p>you cannot see this page</p>
+    
+    }
     
     return (
         <main className="min-h-screen bg-gray-50 px-4 py-8 sm:px-6 lg:px-8">

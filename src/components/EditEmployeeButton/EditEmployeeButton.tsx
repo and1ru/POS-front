@@ -29,7 +29,6 @@ export const EditEmployeeButton = ({ name, role, branch, salary, employeeId, onS
 
     const close = () => {
         dialogRef.current?.close()
-        console.log(employeeId)
     }
 
     const handleName = (e: React.ChangeEvent<HTMLInputElement>) => {

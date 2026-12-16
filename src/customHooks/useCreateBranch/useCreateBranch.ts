@@ -10,7 +10,7 @@ interface Response {
 export const useCreateBranch = () => {
     const { action, loading, error, data, success } = useAction<Response>()
     const create = (body:createBranchType) => {
-        action(() => apiClient.post("branch", body))
+        action(() => apiClient.post("create-branch", body))
     }
 
     return { create, loading, error, data, success }

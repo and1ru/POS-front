@@ -10,11 +10,11 @@ export const Dashboard = () => {
     case "root":
       return <RootDashboard />
 
-    // case "admin":
-    //   return <AdminDashboard />
-
     case "owner":
       return <OwnerDashboard />
+
+    // case "admin":
+    //   return <AdminDashboard />
 
     // case "cashier":
     //   return <CashierDashboard />

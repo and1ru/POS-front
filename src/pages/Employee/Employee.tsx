@@ -6,7 +6,7 @@ import { EditEmployeeButton } from "../../components/EditEmployeeButton/EditEmpl
 export const Employee = () => {
     const { employeeId } = useParams()
     if(!employeeId){
-      return <p>error</p>
+      return <p>error id</p>
     }
 
     const { data, error, loading, recall } = useEmployee(Number(employeeId))

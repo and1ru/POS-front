@@ -1,30 +1,22 @@
 import { useAuthContext } from "../../context/authContext/authContext";
-import { AdminNav } from "../AdminAside/AdminAside";
-import { CashierNav } from "../CashierAside/CashierAside";
-import { OwnerNav } from "../OwnerAside/OwnerAside";
-import { RootNav } from "../RootAside/RootAside";
+import { LogOut } from "../LogOut/LogOut";
+import { NavBarLi } from "../NavBarLi/NavBarLi";
 
 export const NavBar = () => {
-  const { authContext } = useAuthContext()
-  
-  switch (authContext.role) {
-    case "owner":
-      return <OwnerNav />
+    const { authContext: { role } } = useAuthContext()
 
-    case "admin":
-      return <AdminNav />
-  
-    case "root":
-      return <RootNav />
-
-    case "cashier":
-      return <CashierNav />
-    default:
-      break;
-  }
-  return (
-    <>
-      <p>ooopppsss un error</p>
-    </>
-  );
+    return (
+        <nav className="col-span-3 row-span-14 p-3">
+            <NavBarLi address="/private/dashboard" title="Dashboard" />
+            <NavBarLi address="/private/history" title="History" />
+            { role === "admin" || role === "owner" ? <NavBarLi address="/private/inventory" title="Inventory" /> : null }
+            { role === "admin" || role === "owner" ? <NavBarLi address="/private/statistics" title="statistics" /> : null }
+            { role === "owner" ? <NavBarLi address="/private/create-product" title="Create Product" /> : null}
+            { role === "owner" ? <NavBarLi address="/private/createBranch" title="Create Branch" /> : null }
+            { role === "admin" || role === "owner" ? <NavBarLi address="/private/manage-employees" title="Manage Employees" /> : null }
+            { role === "admin" || role === "owner" ? <NavBarLi address="/private/hire" title="Hire" /> : null }
+            { role === "cashier" ? <NavBarLi address="/private/sell" title="Sell" /> : null }
+            <LogOut />
+        </nav>
+    );
 };

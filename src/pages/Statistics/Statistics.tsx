@@ -1,19 +1,22 @@
 import { useState } from "react";
 import { FilterDate } from "../../components/FilterDate/FilterDate";
-import { FilterEntity } from "../../components/FilterEntity/FilterEntity";
-// import { StatisticsEmployeeBar } from "../../components/statisticsEmployee/statisticsEmployee";
-// import { StatisticsBranches } from "../../components/StatisticsBranches/StatisticsBranches";
-// import { StatisticsProducts } from "../../components/StatisticsProducts/StatisticsProducts";
-// import { StatisticsCompany } from "../../components/StatisticsCompany/StatisticsCompany";
+import { FilterEntity } from "../../components/FilterEntity/FilterEntity"
+import { useAuthContext } from "../../context/authContext/authContext";
 
 export const Statistics = () => {
   const [time, setTime] = useState("all")
   const [entity, setEntity] = useState("all")
   const [_name, setName] = useState("")
 
+  const { authContext: { role } } = useAuthContext()
+
   const handleName = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value
     setName(value)
+  }
+
+  if(role === "root" || role === "cashier"){
+    return <p>you cannot see this page</p>
   }
 
   return (
@@ -45,12 +48,6 @@ export const Statistics = () => {
           />
         </form>
       </section>
-        <section>
-          {/* <BranchDashboard /> */}
-          {/* <CompanyDashboard /> */}
-          {/* <EmployeesDashboard /> */}
-          {/* <ProductDashboard /> */}
-        </section>
     </main>
   );
 };

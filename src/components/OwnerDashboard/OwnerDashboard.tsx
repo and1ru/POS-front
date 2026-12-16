@@ -1,8 +1,10 @@
 export const OwnerDashboard = () => {
 
   return (
-    <>
-      hola
-    </>
+    <section>
+      <article>
+        
+      </article>
+    </section>
   );
 };

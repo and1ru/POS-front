@@ -2,7 +2,7 @@ import { Navigate, Outlet } from "react-router-dom";
 import { useAuth } from "../../customHooks/useAuth/useAuth";
 import { useAuthContext } from "../../context/authContext/authContext";
 import { useEffect } from "react";
-import { NavBar } from "../../components/NavBar";
+import { NavBar } from "../../components/NavBar/NavBar";
 import { Header } from "../../components/Header/Header";
 
 export const Root = () => {
@@ -24,8 +24,6 @@ export const Root = () => {
     return <Navigate to="/login" replace />
   }
 
-  console.log(authContext)
-
   return (
     <div className="grid h-screen grid-cols-20 grid-rows-14">
       <NavBar />
@@ -33,7 +31,8 @@ export const Root = () => {
         name={authContext.name}
         role={authContext.role}
       />
-      <main className="col-span-17 row-span-12 bg-slate-200">
+      
+      <main className="col-span-17 row-span-12 bg-slate-200 overflow-y-auto p-5">
         <Outlet />
       </main>
     </div>

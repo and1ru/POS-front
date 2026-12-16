@@ -4,7 +4,6 @@ interface Props {
 }
 
 export const Header = ({ name, role }: Props) => {
-
     return (
         <header className="col-span-17 row-span-2 flex items-center justify-end gap-4 px-6">
             <div className="text-right">
@@ -13,7 +12,7 @@ export const Header = ({ name, role }: Props) => {
             </div>
 
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-indigo-600 text-lg font-bold text-white">
-                {name[0].toUpperCase()}
+                {name?.charAt(0).toUpperCase()}
             </div>
         </header>
     );

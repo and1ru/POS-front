@@ -10,7 +10,7 @@ import { ErrorMessage } from "../../components/ErrorMessage/ErrorMessage";
 
 export const Login = () => {
   const navigate = useNavigate()
-  const {login, loading, error, data } = useLogin()
+  const { login, loading, error, data, success } = useLogin()
   const { handleSubmit, control, formState: { errors } } = useForm<loginType>({
     defaultValues: {
       email: "",
@@ -24,35 +24,36 @@ export const Login = () => {
     login(body)
   };
 
-  useEffect(()=> {
-    if(data?.success){
-      navigate("/private/dashboard", {replace:true})
+  useEffect(() => {
+    if (success) {
+      navigate("/private/dashboard", { replace: true })
     }
-  },[data])
+  }, [data])
 
   return (
     <>
-    { error && <ErrorMessage open={true}>¡ops! Something went wrong trying to login</ErrorMessage>}
-    <div className="min-h-screen bg-gray-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full mx-auto bg-white p-8 rounded-2xl shadow-md border border-gray-100">
-        <div className="mb-8 text-center">
-          <h2 className="text-3xl font-extrabold text-gray-900 tracking-tight">
-            Login
-          </h2>
-        </div>
-        <form onSubmit={handleSubmit(handleForm)} className="flex flex-col gap-5">
-          <Input control={control} error={errors.email} label="Correo Electrónico" name="email" type="email"/>
-          <Input control={control} error={errors.password} label="Contraseña" name="password" type="password"/>
-          <button 
-              type="submit" 
+      {error && <ErrorMessage open={true}>¡ops! Something went wrong trying to login</ErrorMessage>}
+      <main className="min-h-screen bg-gray-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <section className="max-w-md w-full mx-auto bg-white p-8 rounded-2xl shadow-md border border-gray-100">
+          <div className="mb-8 text-center">
+            <h2 className="text-3xl font-extrabold text-gray-900 tracking-tight">
+              Login
+            </h2>
+          </div>
+
+          <form onSubmit={handleSubmit(handleForm)} className="flex flex-col gap-5">
+            <Input control={control} error={errors.email} label="Correo Electrónico" name="email" type="email" />
+            <Input control={control} error={errors.password} label="Contraseña" name="password" type="password" />
+            <button
+              type="submit"
               disabled={loading}
-              className={`${styles.button} ${ loading && "cursor-not-allowed" } cursor-pointer mt-2`}>
-            log in
-          </button>
-        </form>
-      </div>
-    </div>
+              className={`${styles.button} ${loading && "cursor-not-allowed"} cursor-pointer mt-2`}>
+              log in
+            </button>
+          </form>
+        </section>
+      </main>
     </>
-    
+
   );
 };

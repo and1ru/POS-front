@@ -5,7 +5,7 @@ import { useState } from "react";
 
 export const History = () => {
   const [saleId, setSaleId] = useState("")
-  const [date, setDate] = useState("")
+  const [date, setDate] = useState("all")
 
   const { data } = useHistory(date, saleId)
 
@@ -39,7 +39,7 @@ export const History = () => {
             id="time"
             className="w-full md:w-44 bg-gray-50 text-sm text-gray-700 border border-gray-200 rounded-xl py-2 px-3 cursor-pointer transition duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:bg-white"
           >
-            <option value="">Filtrar por tiempo</option>
+            <option value="all">Filtrar por tiempo</option>
             <option value="today">Today</option>
             <option value="yesterday">Yesterday</option>
             <option value="week">This week</option>

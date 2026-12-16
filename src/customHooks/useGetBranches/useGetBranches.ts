@@ -13,6 +13,6 @@ interface Response {
 }
 
 export const useGetBranches = () => {
-    const { data, error, loading } = useGet<Response>("branch")
+    const { data, error, loading } = useGet<Response>("branches")
     return { data, error, loading }
 }
